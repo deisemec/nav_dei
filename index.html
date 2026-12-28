@@ -1,0 +1,35 @@
+<div id="dei-nav" style="display:flex;gap:8px;flex-wrap:wrap;font-family:system-ui,sans-serif;">
+  <a href="?page=monitoramento" data-key="monitoramento">Monitoramento</a>
+  <a href="?page=central" data-key="central">Central Operacional</a>
+  <a href="?page=visao360" data-key="visao360">Visão Executiva 360°</a>
+  <a href="?page=documentos" data-key="documentos">Documentos 2027</a>
+  <a href="?page=formacao" data-key="formacao">Formação 2027</a>
+</div>
+
+<style>
+  #dei-nav a {
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: #111827;
+    color: #e5e7eb;
+    font-size: 13px;
+    font-weight: 600;
+    border: 1px solid #374151;
+  }
+  #dei-nav a.is-active {
+    background: #2563eb; /* azul para destacar o ativo */
+    color: #ffffff;
+    border-color: #60a5fa;
+  }
+</style>
+
+<script>
+  (function () {
+    const params = new URLSearchParams(window.location.search);
+    const ativa = (params.get("page") || "central").toLowerCase();
+    document.querySelectorAll("#dei-nav a").forEach((el) => {
+      if (el.dataset.key === ativa) el.classList.add("is-active");
+    });
+  })();
+</script>
